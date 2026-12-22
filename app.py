@@ -1,4 +1,4 @@
-from flask import Flask, redirect, url_for
+from flask import Flask, redirect, render_template, url_for
 
 import database
 
@@ -8,12 +8,7 @@ database.init_db()
 
 @app.route("/")
 def home():
-    return """
-        <h1>Welcome</h1>
-        <form action="/take" method="post">
-            <button type="submit">Take a ticket</button>
-        </form>
-    """
+    return render_template("index.html")
 
 
 @app.route("/take", methods=["POST"])
@@ -25,6 +20,7 @@ def take():
 @app.route("/ticket/<int:number>")
 def ticket(number):
     return f"<h1>Your ticket number is {number}</h1><a href='/'>Back</a>"
+
 
 @app.route("/staff")
 def staff():
@@ -42,6 +38,7 @@ def next_ticket():
     database.call_next()
     return redirect(url_for("staff"))
 
+
 @app.route("/display")
 def display():
     number = database.get_serving()
@@ -50,5 +47,7 @@ def display():
         <h1>Now serving</h1>
         <h1 style="font-size: 120px">{number or "-"}</h1>
     """
+
+
 if __name__ == "__main__":
     app.run(debug=True)

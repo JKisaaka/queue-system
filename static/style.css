@@ -1,0 +1,26 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f4f8;
+    text-align: center;
+    margin: 0;
+    padding: 60px 20px;
+}
+
+.card {
+    background: white;
+    max-width: 420px;
+    margin: auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+}
+
+button {
+    background: #1f4e9c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 28px;
+    font-size: 18px;
+    cursor: pointer;
+}
