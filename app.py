@@ -24,13 +24,7 @@ def ticket(number):
 
 @app.route("/staff")
 def staff():
-    number = database.get_serving()
-    return f"""
-        <h1>Now serving: {number or "nobody"}</h1>
-        <form action="/next" method="post">
-            <button type="submit">Call next</button>
-        </form>
-    """
+    return render_template("staff.html", number=database.get_serving())
 
 
 @app.route("/next", methods=["POST"])

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Staff desk</h1>
+<p>Now serving</p>
+<p style="font-size: 72px; margin: 10px;">{{ number or "-" }}</p>
+<form action="/next" method="post">
+    <button type="submit">Call next</button>
+</form>
+{% endblock %}
