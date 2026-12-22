@@ -19,7 +19,7 @@ def take():
 
 @app.route("/ticket/<int:number>")
 def ticket(number):
-    return f"<h1>Your ticket number is {number}</h1><a href='/'>Back</a>"
+    return render_template("ticket.html", number=number)
 
 
 @app.route("/staff")
