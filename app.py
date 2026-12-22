@@ -42,5 +42,13 @@ def next_ticket():
     database.call_next()
     return redirect(url_for("staff"))
 
+@app.route("/display")
+def display():
+    number = database.get_serving()
+    return f"""
+        <meta http-equiv="refresh" content="3">
+        <h1>Now serving</h1>
+        <h1 style="font-size: 120px">{number or "-"}</h1>
+    """
 if __name__ == "__main__":
     app.run(debug=True)
