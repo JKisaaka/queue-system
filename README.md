@@ -4,6 +4,17 @@ A web app for managing a service queue: customers take a ticket, staff call the 
 
 Built with Python, Flask and SQLite.
 
+## Screenshots
+
+### Take a ticket
+![Home page](screenshots/home.png)
+
+### Staff desk
+![Staff page](screenshots/staff.png)
+
+### Now serving
+![Display screen](screenshots/display.png)
+
 ## Features
 
 - Take a numbered ticket
